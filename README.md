@@ -117,7 +117,7 @@ npm run test:e2e  # starts a real 5-process cluster and attacks it
 
 ## Background
 
-This is a rewrite of a CPSC 559 (Distributed Systems) group project. The original was a leader/follower system using the Bully algorithm. In that design a write could be acknowledged before any follower stored it, and a stale node could win an election and lose committed writes. Raft fixes both by design, and this version proves it with tests instead of a live demo.
+This is a rewrite of a university distributed-systems group project. The original was a leader/follower system using the Bully algorithm. In that design a write could be acknowledged before any follower stored it, and a stale node could win an election and lose committed writes. Raft fixes both by design, and this version proves it with tests instead of a live demo.
 
 ## Not implemented (yet)
 
