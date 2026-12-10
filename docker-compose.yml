@@ -1,0 +1,52 @@
+# Five-node cluster. Each node is its own container with its own SQLite
+# volume, talking to the others over the compose network.
+#
+#   docker compose up --build        # then open http://localhost:8001
+#   docker compose kill n3           # a real crash
+#   docker compose start n3          # restart; it catches up from the leader
+#   docker compose down -v           # stop and wipe all data
+
+x-node: &node
+  build: .
+  image: raft-library
+  restart: unless-stopped
+  environment: &env
+    NODES: n1=http://n1:8001,n2=http://n2:8002,n3=http://n3:8003,n4=http://n4:8004,n5=http://n5:8005
+    PUBLIC_NODES: n1=http://localhost:8001,n2=http://localhost:8002,n3=http://localhost:8003,n4=http://localhost:8004,n5=http://localhost:8005
+    CLUSTER_SECRET: ${CLUSTER_SECRET:-change-me-in-production}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+    CHAOS: ${CHAOS:-1}
+
+services:
+  n1:
+    <<: *node
+    environment: { <<: *env, NODE_ID: n1, PORT: "8001" }
+    ports: ["8001:8001"]
+    volumes: ["n1-data:/data"]
+  n2:
+    <<: *node
+    environment: { <<: *env, NODE_ID: n2, PORT: "8002" }
+    ports: ["8002:8002"]
+    volumes: ["n2-data:/data"]
+  n3:
+    <<: *node
+    environment: { <<: *env, NODE_ID: n3, PORT: "8003" }
+    ports: ["8003:8003"]
+    volumes: ["n3-data:/data"]
+  n4:
+    <<: *node
+    environment: { <<: *env, NODE_ID: n4, PORT: "8004" }
+    ports: ["8004:8004"]
+    volumes: ["n4-data:/data"]
+  n5:
+    <<: *node
+    environment: { <<: *env, NODE_ID: n5, PORT: "8005" }
+    ports: ["8005:8005"]
+    volumes: ["n5-data:/data"]
+
+volumes:
+  n1-data:
+  n2-data:
+  n3-data:
+  n4-data:
+  n5-data:
