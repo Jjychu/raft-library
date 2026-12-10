@@ -159,6 +159,13 @@ export function buildApp(node: ClusterNode) {
     return node.status();
   });
 
+  /** Commit an empty command, so the dashboard can show log entries flowing. */
+  app.post("/api/demo/write", async (req, reply) => {
+    chaosGuard();
+    const { requestId } = (req.body ?? {}) as { requestId?: string };
+    return commit(reply, `demo:${typeof requestId === "string" ? requestId : randomUUID()}`, { type: "noop" });
+  });
+
   // ----------------------------------------------------------------- auth
 
   app.post("/api/auth/register", async (req, reply) => {

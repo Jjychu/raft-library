@@ -351,7 +351,7 @@ export class ClusterNode {
       let requestId = "";
       try {
         const env = JSON.parse(e.data) as Envelope;
-        type = env.command.type;
+        type = env.requestId.startsWith("demo:") ? "demo" : env.command.type;
         requestId = env.requestId;
       } catch {
         /* ignore */
