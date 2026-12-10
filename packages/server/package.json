@@ -1,0 +1,14 @@
+{
+  "name": "@raft-library/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --import tsx src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/static": "^11.0.0",
+    "@raft-library/shared": "*",
+    "fastify": "^5.6.0"
+  }
+}

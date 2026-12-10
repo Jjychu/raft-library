@@ -1,0 +1,25 @@
+{
+  "name": "raft-library",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "npm run cluster",
+    "cluster": "node --import tsx scripts/cluster.ts",
+    "dev:web": "npm run dev -w @raft-library/web",
+    "build": "npm run build -w @raft-library/web",
+    "typecheck": "tsc -p packages/server && tsc -p packages/web",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
